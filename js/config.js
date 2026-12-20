@@ -8,7 +8,9 @@ export const config = {
   defaultLanguage: 'he',
   version: '1.0.0',
   legalDraft: true, // shows a "draft" line on the legal pages until a lawyer has approved them
-  ads: { enabled: true, testing: true, banner: 'ca-app-pub-3940256099942544/2435281174' }, // Google's public test unit; replace both before release
+  // While testing is true the app shows Google's sample ads, so nobody taps a real one by mistake.
+  // Only the release build turns it off (LIVE_ADS=true in codemagic.yaml).
+  ads: { enabled: true, testing: true, banner: 'ca-app-pub-5862967646722743/7337748040' },
   removeAdsProduct: 'com.rrproductions.kafdalet.removeads',
   contactEmail: 'rrproductions.studio@outlook.com',
   liveSite: 'https://rosenblattroei-droid.github.io/kaf-dalet-play/',
