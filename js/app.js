@@ -18,6 +18,7 @@ import { introPage, introSeen, openedToday } from './pages/intro.js';
 import { quickIntro } from './pages/quick-intro.js';
 import { morePage } from './pages/more.js';
 import { privacyPage, termsPage } from './pages/legal.js';
+import { licencesPage } from './pages/licences.js';
 import { placeAds } from './services/ads.js';
 import { initQuiet } from './services/quiet.js';
 import { initMirror } from './services/backup.js';
@@ -33,7 +34,7 @@ import { takeTarget } from './moments/view.js';
 import { openParasha } from './ui/parasha.js';
 import { aboutPage } from './pages/about.js';
 
-const PAGES = { more: morePage, privacy: privacyPage, terms: termsPage, home: homePage, books: booksPage, chapter: chapterPage, search: searchPage, saved: savedPage, about: aboutPage, accessibility: accessibilityPage, intro: opening, parasha: parashaPage, blessings: blessingsPage, blessing: blessingPage };
+const PAGES = { more: morePage, privacy: privacyPage, terms: termsPage, licences: licencesPage, home: homePage, books: booksPage, chapter: chapterPage, search: searchPage, saved: savedPage, about: aboutPage, accessibility: accessibilityPage, intro: opening, parasha: parashaPage, blessings: blessingsPage, blessing: blessingPage };
 /** First launch ever: the whole story. First launch of a day: a moment. Otherwise straight to today's page. */
 const skipOpening = (route) => route.page === 'intro' && route.launch && introSeen() && (isCalm() || openedToday());
 function opening(route) {

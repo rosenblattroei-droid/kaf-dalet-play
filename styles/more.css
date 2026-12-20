@@ -8,3 +8,4 @@
 :root { --ad: 0px; } main { padding-bottom: var(--ad); } .player { margin-bottom: var(--ad); }
 .ad-sample { --ad: 60px; } .ad-sample main { padding-bottom: 60px; } .ad-sample .player { margin-bottom: 60px; } .ad-sample::after { content: attr(data-ad); position: fixed; z-index: 24; inset-inline: 0; bottom: var(--tabs, 0px); height: 60px; display: grid; place-items: center; background: var(--wash); color: var(--soft); border-top: 1px dashed var(--soft); font-size: 14px; }
 @media (min-width: 700px) { .tabbar { display: none; } }
+.licence { border-top: 1px solid var(--line); } .licence summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; cursor: pointer; } .licence-text { white-space: pre-line; overflow-wrap: anywhere; font-size: 14px; line-height: 1.6; padding-bottom: 16px; }

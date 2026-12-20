@@ -57,5 +57,5 @@ export function morePage() {
     h('section.more-group', {}, h('h2', t('habit')), h('p.streak', {}, icon('flame'), h('span', days > 1 ? t('streakDays', days) : t(days ? 'streakOne' : 'streakNone'))), reminder()),
     h('section.more-group', {}, h('h2', t('settings')), row(t('settings'), () => openSettings()), link(t('saved'), '#saved'), link(t('watchIntro'), '#intro')),
     h('section.more-group', {}, h('h2', t('myData')), h('p.hint', t('myDataText')), backup()), ads(),
-    h('section.more-group', {}, h('h2', t('info')), link(t('about'), '#about'), link(t('privacy'), '#privacy'), link(t('terms'), '#terms'), link(t('a11yPage'), '#accessibility'), link(t('contact'), `mailto:${config.contactEmail}`), h('p.hint', `${config.brand.he} ${config.version} · RR Productions`)));
+    h('section.more-group', {}, h('h2', t('info')), link(t('about'), '#about'), link(t('privacy'), '#privacy'), link(t('terms'), '#terms'), link(t('licences'), '#licences'), link(t('a11yPage'), '#accessibility'), link(t('contact'), `mailto:${config.contactEmail}`), h('p.hint', `${config.brand.he} ${config.version} · RR Productions`)));
 }

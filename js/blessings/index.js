@@ -1,12 +1,13 @@
 // Looking things up: one blessing, the groups, and the search over blessings and foods.
 import { SHORT } from './short.js';
+import { MORE } from './more.js';
 import { LONG, DAY_NAME, ending } from './long.js';
 import { FOODS } from './foods.js';
 import { normalize } from '../services/text.js';
 
-const ORDER = ['netilat', 'hamotzi', 'mezonot', 'gefen', 'etz', 'adama', 'shehakol', 'mazon', 'shalosh', 'nefashot'];
+const ORDER = ['netilat', 'hamotzi', 'mezonot', 'gefen', 'etz', 'adama', 'shehakol', 'mazon', 'shalosh', 'nefashot', 'modeh', 'yatzar', 'neshama', 'dawn', 'torah', 'candles', 'kiddush', 'kiddushday', 'havdalah', 'kiddushfest'];
 const place = (b) => { const i = ORDER.indexOf(b.id); return i < 0 ? ORDER.length : i; };
-export const BLESSINGS = [...SHORT, ...LONG].sort((a, b) => place(a) - place(b));
+export const BLESSINGS = [...SHORT, ...MORE, ...LONG].sort((a, b) => place(a) - place(b));
 export const GROUPS = ['food', 'day', 'nature', 'holy', 'occasion'];
 export const NUSACH = ['a', 's', 'm'];
 export const getBlessing = (id) => BLESSINGS.find((b) => b.id === id);
@@ -24,11 +25,14 @@ export function compose(blessing, nusach, on = new Set()) {
     if (key === 'special') return !!special;
     if (key === 'musaf') return on.has('shabbat') || !!fest;
     if (key === 'plain') return !on.has('shabbat') && !fest;
+    if (key === 'fest') return !!fest;
+    if (key === 'nofest') return !fest;
     if (key === 'wine+') return on.has('wine') && on.has('grain');
     if (key === 'fruit+') return on.has('fruit') && (on.has('grain') || on.has('wine'));
     return on.has(key);
   };
   const text = pick(blessing.text, nusach)
+    .replace(/\{([\w,]+):([^}]*)\}/g, (_, keys, inner) => (keys.split(',').some(has) ? inner : '')) // a switch inside a longer passage
     .replace(/\[\[([^|\]]+)\|([\s\S]*?)\]\]/g, (_, keys, inner) => (keys.split(',').some(has) ? inner : ''))
     .replaceAll('%day%', fest ? pick(DAY_NAME[fest], nusach) : '')
     .replaceAll('%ending%', ending(nusach, on));

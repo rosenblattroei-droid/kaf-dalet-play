@@ -41,7 +41,7 @@ export function blessingPage({ id: raw }) {
   const chip = (key, label) => { const box = h('input', { type: 'checkbox', value: key, checked: on.has(key), onchange: (e) => flip(key, e.target.checked) }); boxes.push(box); return h('label', {}, box, h('span', label)); };
   const extras = b.toggles ? h('fieldset.toggles', {}, h('legend', t(b.start ? 'ate' : 'extras')), h('div.toggle-row', {}, b.toggles.map((k) => chip(k, t(`o_${k}`))))) : null;
   const dayNames = h('span');
-  const days = b.days ? h('details.toggles.days', {}, h('summary', {}, h('strong', t('today_bless')), dayNames), h('div.toggle-row', { role: 'group', 'aria-label': t('today_bless') }, b.days.map((d) => chip(d, t(`d_${d}`)))), h('p.hint', t('dayHint'))) : null;
+  const days = b.days ? h('details.toggles.days', { open: !!b.pickDay }, h('summary', {}, h('strong', t('today_bless')), dayNames), h('div.toggle-row', { role: 'group', 'aria-label': t('today_bless') }, b.days.map((d) => chip(d, t(`d_${d}`)))), h('p.hint', t('dayHint'))) : null;
   draw();
   const choose = varies(b) && !settings.get().nusach;
   return h('section.band.page.blessing', {},
