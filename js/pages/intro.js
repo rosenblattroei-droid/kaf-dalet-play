@@ -5,6 +5,7 @@ import { SCENES } from '../intro/scenes.js';
 import { flatScene, quote } from '../intro/still.js';
 import { isCalm, scrollStyle } from '../ui/prefs.js';
 import { load, save } from '../services/store.js';
+import { isoToday } from '../services/schedule.js';
 import { config } from '../config.js';
 import { t, localName } from '../i18n/index.js';
 
@@ -17,7 +18,9 @@ function caption(event) {
   return h('article.story', {}, h('p.story-when', when), h('h2', title), q, h('p.story-line', line));
 }
 export const introSeen = () => load('introSeen', false);
-export function leaveIntro() { save('introSeen', true); location.replace('#home'); }
+/** The short opening plays on the first launch of a day only. */
+export const openedToday = () => load('openedOn', '') === isoToday();
+export function leaveIntro() { save('introSeen', true); save('openedOn', isoToday()); location.replace('#home'); }
 
 /** Without WebGL, or when the viewer prefers less motion: the same story as a page of pictures. */
 function stillStory() {

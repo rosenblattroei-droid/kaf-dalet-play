@@ -14,7 +14,7 @@ import { booksPage } from './pages/books.js';
 import { chapterPage } from './pages/chapter.js';
 import { searchPage } from './pages/search.js';
 import { savedPage } from './pages/saved.js';
-import { introPage, introSeen, leaveIntro } from './pages/intro.js';
+import { introPage, introSeen, openedToday } from './pages/intro.js';
 import { quickIntro } from './pages/quick-intro.js';
 import { morePage } from './pages/more.js';
 import { privacyPage, termsPage } from './pages/legal.js';
@@ -34,10 +34,10 @@ import { openParasha } from './ui/parasha.js';
 import { aboutPage } from './pages/about.js';
 
 const PAGES = { more: morePage, privacy: privacyPage, terms: termsPage, home: homePage, books: booksPage, chapter: chapterPage, search: searchPage, saved: savedPage, about: aboutPage, accessibility: accessibilityPage, intro: opening, parasha: parashaPage, blessings: blessingsPage, blessing: blessingPage };
-/** First launch: the whole story. Later launches: a moment, or nothing at all when motion is unwanted. */
+/** First launch ever: the whole story. First launch of a day: a moment. Otherwise straight to today's page. */
+const skipOpening = (route) => route.page === 'intro' && route.launch && introSeen() && (isCalm() || openedToday());
 function opening(route) {
   if (!route.launch || !introSeen()) return introPage();
-  if (isCalm()) { leaveIntro(); return h('div'); }
   return quickIntro();
 }
 const app = document.getElementById('app');
@@ -46,7 +46,8 @@ let drawing = 0;
 
 async function render() {
   const mine = ++drawing;
-  const route = parse();
+  let route = parse();
+  if (skipOpening(route)) { history.replaceState(null, '', '#home'); route = parse(); }
   let content;
   try { content = await PAGES[route.page](route); } catch (e) {
     console.error(e);

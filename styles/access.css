@@ -20,3 +20,5 @@
 .readable { --sans: Arial, "Arial Hebrew", Helvetica, sans-serif; --display: Arial, "Arial Hebrew", Helvetica, sans-serif; --scripture: Arial, "Arial Hebrew", "Noto Sans Hebrew", sans-serif; } .readable body { line-height: 1.8; word-spacing: .12em; letter-spacing: .01em; } .readable .verse { line-height: 2.1; word-spacing: .18em; text-align: start; }
 .big body:not(.story-mode) :is(.band > *, .hero-text, .portion-in, .parasha-hero > *, .chapter-head, .listen-row, .tip, .chapter-end, .verses > li:not(.moment), .comments > *, .panel-verse, .sheet-body, .bottom > *) { zoom: 1.22; } .big .tabbar span { font-size: 15px; } .big .tabs button { font-size: 17px; }
 .share img { display: block; width: 100%; max-height: 56dvh; object-fit: contain; border-radius: 10px; } .share .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 20px; }
+
+body > .quick { z-index: 50; transition: opacity .9s ease-in-out; } body > .quick.leaving { opacity: 0; }

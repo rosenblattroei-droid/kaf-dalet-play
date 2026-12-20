@@ -10,6 +10,8 @@ export const place = (c, v) => `${chapterLabel(c)}${hebrewScript() ? ', ' : ':'}
 export const rangeLabel = (book, from, to) => `${bookName(book)} ${place(...from)} – ${place(...to)}`;
 export const shabbatDate = (iso) => formatDate(new Date(`${iso}T12:00:00Z`));
 let shown = false;
+const PAUSE = 700; // the page is seen first, then the card rises
+const pause = (ms) => new Promise((r) => { setTimeout(r, ms); });
 
 /** Opens at most once per launch unless forced. */
 export async function openParasha({ force = false } = {}) {
@@ -17,6 +19,7 @@ export async function openParasha({ force = false } = {}) {
   shown = true;
   let p; let opening;
   try { p = await currentParasha(); if (!p) return; opening = (await loadBook(p.book.slug))[p.from[0] - 1][p.from[1] - 1]; } catch { return; }
+  if (!force) { while (document.querySelector('.quick')) await pause(100); await pause(PAUSE); }
   if (!['', '#home'].includes(location.hash) || document.querySelector('dialog[open]')) return; // moved on meanwhile
   const dialog = h('dialog.parasha', { 'aria-labelledby': 'parasha-name', onclose: () => dialog.remove(), onclick: (e) => { if (e.target === dialog) dialog.close(); } },
     h('div.parasha-card', {},
