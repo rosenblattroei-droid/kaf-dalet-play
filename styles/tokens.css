@@ -1,0 +1,14 @@
+/* Palette: the three biblical dyes (tekhelet, argaman, shani) on white linen. */
+:root {
+  color-scheme: light dark;
+  --tekhelet: #1b3a9c; --tekhelet-deep: #12297a; --argaman: light-dark(#7a1f63, #e79bd2); --shani: light-dark(#c81e3a, #ff7a86);
+  --blue: light-dark(#1b3a9c, #a9bcff);
+  --bg: light-dark(#ffffff, #0d1230); --ink: light-dark(#14172b, #eceffc); --soft: light-dark(#565b78, #a8aed0);
+  --line: light-dark(#d9dcea, #2c3466); --wash: light-dark(#eef1fb, #182050); --pick: light-dark(#fde9ec, #40204a);
+  --sans: Rubik, system-ui, sans-serif;
+  --display: "Frank Ruhl Libre", "PT Serif", Georgia, serif;
+  --scripture: "Noto Serif Hebrew", "Frank Ruhl Libre", "Times New Roman", serif;
+  --gutter: clamp(16px, 4vw, 48px); --head: 60px;
+}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }

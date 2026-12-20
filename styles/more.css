@@ -1,0 +1,10 @@
+/* "More" page, legal pages and the room kept for a banner */
+.more { max-width: 720px; } .more-group { padding-block: 22px; border-top: 1px solid var(--line); } .more-group h2 { font-size: 24px; margin-bottom: 8px; }
+.more-row { width: 100%; min-height: 52px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 0; color: var(--ink); font-weight: 500; font-size: 17px; text-align: start; text-decoration: none; } .more-row + .more-row { border-top: 1px solid var(--line); } .more-row .icon { color: var(--soft); } .more-row:hover { color: var(--blue); } .danger { color: var(--shani); }
+.more-line { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 20px; } .more-line input[type="time"] { min-height: 46px; padding: 6px 12px; border: 1px solid var(--soft); border-radius: 8px; background: var(--bg); font-size: 18px; }
+.streak { display: flex; align-items: center; gap: 8px; font-weight: 600; } .streak .icon { color: #ff9a4d; flex: none; } .more .streak { margin-bottom: 10px; } .hero .streak { margin-top: 8px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .draft { display: inline-block; background: var(--pick); padding: 8px 14px; border-radius: 8px; font-weight: 600; margin-bottom: 10px; } .foot-links { display: flex; flex-wrap: wrap; gap: 6px 22px; } .foot-links a { min-height: 32px; }
+.edition { font-size: 14px; color: var(--soft); } .edition summary { cursor: pointer; min-height: 32px; display: flex; align-items: center; } .edition p { overflow-wrap: anywhere; }
+:root { --ad: 0px; } main { padding-bottom: var(--ad); } .player { margin-bottom: var(--ad); }
+.ad-sample { --ad: 60px; } .ad-sample main { padding-bottom: 60px; } .ad-sample .player { margin-bottom: 60px; } .ad-sample::after { content: attr(data-ad); position: fixed; z-index: 24; inset-inline: 0; bottom: var(--tabs, 0px); height: 60px; display: grid; place-items: center; background: var(--wash); color: var(--soft); border-top: 1px dashed var(--soft); font-size: 14px; }
+@media (min-width: 700px) { .tabbar { display: none; } }

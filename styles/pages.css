@@ -1,0 +1,21 @@
+.hero { display: grid; background: var(--tekhelet); color: #fff; gap: 32px; padding: clamp(28px, 5vw, 64px) var(--gutter); }
+.hero-text { display: grid; gap: 16px; align-content: center; } .hero h1 { font-size: clamp(48px, 10vw, 96px); } .status-line { color: #d5deff; }
+.opening { font: 500 clamp(22px, 3vw, 30px)/1.7 var(--scripture); max-width: 24em; } html[dir="ltr"] .opening { text-align: start; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; } .install:has(> .quiet[hidden]) { display: none; } .install-hint { color: #d5deff; max-width: 40ch; }
+.progress { margin-top: 6px; color: #d5deff; font-size: 14px; }
+.weave svg { display: block; width: 100%; cursor: pointer; overflow: visible; } .weave rect { opacity: .42; } .weave rect.read { opacity: 1; }
+.weave .torah { fill: #fff; } .weave .neviim { fill: #f3a3df; } .weave .ketuvim { fill: #ff6f7d; }
+.weave rect.now { opacity: 1; fill: #fff; stroke: #fff; stroke-width: 4; animation: pulse 2.4s infinite; } @keyframes pulse { 50% { stroke-opacity: .3; } }
+.weave-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 20px; margin-top: 12px; font-size: 14px; } .legend { display: flex; gap: 16px; }
+.legend li::before { content: ""; display: inline-block; width: 12px; height: 7px; border-radius: 2px; margin-inline-end: 6px; background: #fff; } .legend .neviim::before { background: #f3a3df; } .legend .ketuvim::before { background: #ff6f7d; }
+.week { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-block: 1px solid var(--line); } .week li + li { border-inline-start: 1px solid var(--line); }
+.week a { display: grid; gap: 4px; padding: 16px; color: inherit; text-decoration: none; height: 100%; } .week a:hover, .week .now { background: var(--wash); } .week strong { font: 900 40px/1 var(--display); color: var(--blue); } .day { font-size: 14px; color: var(--soft); } .done { font-size: 14px; color: var(--shani); }
+.sections { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; align-items: start; } .books h3 { padding-bottom: 10px; border-bottom: 4px solid var(--dye); } .torah { --dye: var(--blue); } .neviim { --dye: var(--argaman); } .ketuvim { --dye: var(--shani); }
+.book { border-bottom: 1px solid var(--line); } .book summary { display: flex; justify-content: space-between; align-items: center; min-height: 48px; cursor: pointer; font-size: 18px; list-style: none; } .book summary::-webkit-details-marker { display: none; } .book summary:hover, .book[open] summary { color: var(--dye); } .book[open] summary { font-weight: 600; }
+.chapters { display: grid; grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); gap: 4px; padding-bottom: 16px; } .chapters a:hover { outline: 2px solid var(--dye); }
+.search-form { display: flex; gap: 8px; margin-bottom: 16px; } .search-form input { flex: 1; font-size: 18px; min-height: 52px; } .jump { display: block; padding: 14px 16px; border-radius: 8px; background: var(--wash); font-weight: 600; }
+.hits li { border-bottom: 1px solid var(--line); padding-block: 14px; } .hits a { display: grid; gap: 4px; color: inherit; text-decoration: none; } .hits strong { color: var(--blue); font-size: 15px; } .hits span { font: 20px/1.7 var(--scripture); } mark { background: var(--pick); color: inherit; border-radius: 3px; } .results > .button { margin-top: 20px; } .my-note { padding: 8px 0; white-space: pre-wrap; }
+.about p { max-width: 65ch; margin-bottom: 14px; } .about h2 { margin: 12px 0; }
+@media (min-width: 900px) { .hero { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; } }
+@media (max-width: 899px) { .sections { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 699px) { .week { grid-template-columns: minmax(0, 1fr); } .week li + li { border: 0; border-top: 1px solid var(--line); } .week a { grid-template-columns: 52px 1fr auto; align-items: center; padding: 10px; } .week strong { font-size: 30px; } .week .day { order: 3; } .week .done { order: 4; grid-column: 2; } .search-form { flex-wrap: wrap; } .search-form input { flex-basis: 100%; } }
