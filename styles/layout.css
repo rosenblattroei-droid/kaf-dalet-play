@@ -28,3 +28,6 @@ legend { font-weight: 600; margin-bottom: 8px; padding: 0; } .row { display: fle
   .sheet-body { padding-bottom: calc(20px + env(safe-area-inset-bottom)); }
 }
 .logo { display: block; flex: none; } .brand .logo { margin-block: -2px; } .bottom .logo { margin-bottom: 10px; }
+/* The bar stays put: no rubber-band pull at the page edges, and it steps aside while the keyboard is open. */
+html, body { overscroll-behavior-y: none; }
+@media (max-width: 699px) { body:has(:is(input:not([type="checkbox"], [type="radio"]), textarea, select):focus) .tabbar { display: none; } }
