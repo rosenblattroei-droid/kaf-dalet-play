@@ -27,3 +27,4 @@ legend { font-weight: 600; margin-bottom: 8px; padding: 0; } .row { display: fle
   .tabbar a[aria-current] { color: var(--blue); font-weight: 600; } .tabbar a[aria-current] .icon { stroke-width: 2.4; } .tabbar a:active { background: var(--wash); }
   .sheet-body { padding-bottom: calc(20px + env(safe-area-inset-bottom)); }
 }
+.logo { display: block; flex: none; } .brand .logo { margin-block: -2px; } .bottom .logo { margin-bottom: 10px; }
