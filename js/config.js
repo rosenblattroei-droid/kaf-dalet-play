@@ -7,8 +7,8 @@ export const config = {
   languages: ['he', 'yi', 'en', 'fr', 'es', 'ru', 'de'],
   defaultLanguage: 'he',
   version: '1.0.0',
-  blessingsDraft: true, // shows that a rabbi has not yet checked the blessings
-  legalDraft: true, // shows a "draft" line on the legal pages until a lawyer has approved them
+  blessingsDraft: false, // true shows readers that a rabbi has not yet checked the blessings
+  legalDraft: false, // true shows a "draft" line on the legal pages
   // While testing is true the app shows Google's sample ads, so nobody taps a real one by mistake.
   // Only the release build turns it off (LIVE_ADS=true in codemagic.yaml).
   ads: { enabled: true, testing: true, banner: 'ca-app-pub-5862967646722743/7337748040' },
