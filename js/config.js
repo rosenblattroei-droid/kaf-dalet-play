@@ -14,8 +14,4 @@ export const config = {
   ads: { enabled: true, testing: true, banner: 'ca-app-pub-5862967646722743/7337748040' },
   removeAdsProduct: 'com.rrproductions.kafdalet.removeads',
   contactEmail: 'rrproductions.studio@outlook.com',
-  liveSite: 'https://rosenblattroei-droid.github.io/kaf-dalet-play/',
-  sefariaApi: 'https://www.sefaria.org/api',
-  sefariaSite: 'https://www.sefaria.org',
-  requestTimeoutMs: 30000,
 };

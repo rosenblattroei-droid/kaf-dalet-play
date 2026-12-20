@@ -1,7 +1,6 @@
 // The bundled Hebrew text and book metadata.
 let books = [];
 let bySlug = new Map();
-let translations = new Map();
 const texts = new Map();
 
 const getJson = async (url) => {
@@ -11,10 +10,8 @@ const getJson = async (url) => {
 };
 
 export async function init() {
-  const [b, t] = await Promise.all([getJson('data/books.json'), getJson('data/translations.json')]);
-  books = b;
-  bySlug = new Map(b.map((x) => [x.slug, x]));
-  translations = new Map(t.map((x) => [x.lang, x]));
+  books = await getJson('data/books.json');
+  bySlug = new Map(books.map((x) => [x.slug, x]));
 }
 
 export const allBooks = () => books;
@@ -35,11 +32,4 @@ export const chapterIndex = (book, chapter) => book.start + chapter - 1;
 export function chapterAt(index) {
   const book = books.findLast((b) => b.start <= index);
   return { book, chapter: index - book.start + 1 };
-}
-
-/** Which edition of a translation exists for a book: { language, title } or null. */
-export function translationFor(lang, slug) {
-  const entry = translations.get(lang);
-  const title = entry?.books[slug];
-  return title ? { language: entry.sefaria, title: title === true ? null : title } : null;
 }

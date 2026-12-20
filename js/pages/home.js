@@ -12,7 +12,7 @@ import { installButton } from '../ui/install.js';
 import { momentGallery } from '../moments/view.js';
 import { currentParasha } from '../services/parasha.js';
 import { rangeLabel, shabbatDate } from '../ui/parasha.js';
-import { prefetchVerse } from '../services/prefetch.js';
+import { warmUp } from '../services/commentary.js';
 import { config } from '../config.js';
 
 export async function homePage() {
@@ -33,7 +33,7 @@ export async function homePage() {
       read.has(d.index) ? h('span.done', t('readDone')) : null));
   }));
 
-  setTimeout(() => [1, 2, 3].forEach((v) => prefetchVerse(book, chapter, v)), 3000);
+  setTimeout(() => warmUp(book, chapter), 3000);
   return [
     h('section.hero', {},
       h('div.hero-text', {},

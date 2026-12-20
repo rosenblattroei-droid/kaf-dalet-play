@@ -19,7 +19,7 @@ const clean = (s) => s.toLowerCase().replace(/["'׳״.]/g, '').replace(/[,:]/g, 
 
 export function parseReference(query) {
   const q = clean(query);
-  const names = allBooks().flatMap((book) => [...new Set([book.sefaria, ...Object.values(book.names)])].map((n) => [clean(n), book]))
+  const names = allBooks().flatMap((book) => [...new Set([book.latin, ...Object.values(book.names)])].map((n) => [clean(n), book]))
     .sort((a, b) => b[0].length - a[0].length);
   for (const [name, book] of names) {
     if (q !== name && !q.startsWith(`${name} `)) continue;

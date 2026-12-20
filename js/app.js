@@ -91,4 +91,5 @@ addEventListener('hashchange', () => { document.querySelector('dialog.parasha')?
 addEventListener('keydown', (e) => { if (e.key === 'Escape' && parse().verse && !document.querySelector('dialog[open]')) document.querySelector('.panel-close')?.click(); });
 onChange((key) => { if (key === 'settings') { applyPrefs(); render(); } });
 if (!isNative()) registerServiceWorker();
+globalThis.caches?.delete('kd-remote-1').catch(() => {}); // texts kept by version 1.0.0 (1–3), no longer used
 Promise.all([init(), initMirror(), initQuiet()]).then(() => { initLang(render); applyPrefs(); syncPurchases(); return render(); }).catch(() => { app.textContent = t('loadError'); });

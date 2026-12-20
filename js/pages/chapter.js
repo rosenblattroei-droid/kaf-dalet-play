@@ -2,12 +2,11 @@ import { h, icon, toast } from '../ui/dom.js';
 import { listenButton } from '../ui/player.js';
 import { chapterTick } from '../ui/read.js';
 import { versePhrases, prosePhrases } from '../services/spoken.js';
-import { warmUp } from '../services/prefetch.js';
 import { hebrewVerse } from '../ui/verse.js';
 import { commentaryPanel } from '../ui/commentary.js';
-import { loadBook, chapterIndex, chapterAt, translationFor } from '../services/tanakh.js';
-import { fetchTranslation, sefariaBlocked } from '../services/sefaria.js';
-import { plainText } from '../services/sanitize.js';
+import { loadBook, chapterIndex, chapterAt } from '../services/tanakh.js';
+import { translation, hasTranslation, warmUp } from '../services/commentary.js';
+import { TRANSLATIONS } from '../services/works.js';
 import { settings, readChapters, savedVerses, save } from '../services/store.js';
 import { t, lang, bookName, chapterLabel, hebrewScript } from '../i18n/index.js';
 import { link } from '../router.js';
@@ -25,8 +24,8 @@ export async function chapterPage({ book, chapter, verse }) {
 
   const moments = momentsIn(book.slug, chapter);
   const asked = translationLang(s);
-  // Where no edition may be shown in this language, English stands in and a line says so.
-  const trLang = asked !== 'none' && !translationFor(asked, book.slug) ? 'en' : asked;
+  // Where no free translation exists in this language, English stands in and a line says so.
+  const trLang = asked !== 'none' && !hasTranslation(asked) ? 'en' : asked;
   const flow = s.layout === 'flow' && trLang === 'none';
   const rows = verses.map((raw, i) => h('li', { id: `v${i + 1}`, 'data-key': `${book.slug}-${chapter}-${i + 1}`, className: [verse === i + 1 && 'open', saved[`${book.slug}-${chapter}-${i + 1}`] && 'saved'].filter(Boolean).join(' ') },
     h('a.verse', { href: link(book, chapter, i + 1), dir: 'rtl', lang: 'he', 'aria-current': verse === i + 1 ? 'true' : null },
@@ -52,7 +51,7 @@ export async function chapterPage({ book, chapter, verse }) {
 
   const panel = verse && commentaryPanel({ book, chapter, verse, raw: verses[verse - 1], count: verses.length,
     onClose: () => { location.hash = link(book, chapter); } });
-  if (!verse) warmUp(book, chapter, rows);
+  warmUp(book, chapter);
   return h(`div.reader${panel ? '.with-panel' : ''}.${book.section}`, {},
     h('article', {},
       h('div.chapter-head', {}, h('p.section-name', t(book.section)), h('h1', name), picker),
@@ -67,12 +66,10 @@ import { gematria } from '../services/text.js';
 const chapterLabelHe = gematria; // verse numbers stay in Hebrew letters beside the Hebrew text
 
 async function addTranslation(rows, credit, book, chapter, code, standIn) {
-  const edition = translationFor(code, book.slug);
-  if (!edition) { credit.textContent = t('noTranslation'); return; }
   credit.textContent = t('loading');
   try {
-    const tr = await fetchTranslation(book, chapter, edition, code);
-    rows.forEach((li, i) => { const text = plainText([tr.verses[i]].flat(Infinity).join(' ')); if (text) li.append(h('p.translation', { dir: 'auto', lang: code }, h('span.num', String(i + 1)), ' ', h('span', text))); });
-    credit.textContent = [standIn && t('englishInstead'), t('translationFrom'), tr.title, tr.license].filter(Boolean).join(' · ');
-  } catch { credit.textContent = t(sefariaBlocked() ? 'previewOnly' : 'translationOffline'); }
+    const verses = await translation(code, book, chapter);
+    rows.forEach((li, i) => { if (verses[i]) li.append(h('p.translation', { dir: 'auto', lang: code }, h('span.num', String(i + 1)), ' ', h('span', verses[i]))); });
+    credit.textContent = [standIn && t('englishInstead'), t('translationFrom'), TRANSLATIONS[code]].filter(Boolean).join(' · ');
+  } catch { credit.textContent = t('translationOffline'); }
 }
