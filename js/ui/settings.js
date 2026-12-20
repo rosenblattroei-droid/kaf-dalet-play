@@ -25,6 +25,7 @@ export function openSettings(section) {
           translations.map(([v, l]) => h('option', { value: v, selected: v === s.translation }, l)))),
       h('label.row', {}, h('span', t('rashiScript')),
         h('input', { id: 'set-rashi', type: 'checkbox', checked: s.rashiScript, onchange: (e) => settings.set({ rashiScript: e.target.checked }) })),
+      h('fieldset', {}, h('legend', `${t('nusach')} · ${t('blessings')}`), h('div.segments', {}, ['a', 's', 'm'].map((n) => h('label', {}, h('input', { type: 'radio', name: 'set-nusach', value: n, checked: s.nusach === n, onchange: () => settings.set({ nusach: n }) }), h('span', t(`nusach_${n}`)))))),
       h('h3', { id: 'set-access' }, t('accessibility')), check('big'), check('contrast'), check('readable'), check('calm'),
       h('h3', t('listening')), radios('holyName', [['hashem', 'השם'], ['adonai', 'אדוני']]),
       voices.length > 1 ? h('label.row', {}, h('span', t('voice')), h('select', { id: 'set-voice', onchange: (e) => settings.set({ voice: e.target.value }) }, voices.map((v) => h('option', { value: v.voiceURI, selected: v.voiceURI === s.voice }, v.name)))) : null,

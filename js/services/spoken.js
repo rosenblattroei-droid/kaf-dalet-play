@@ -7,6 +7,8 @@ const bare = (w) => w.replace(/[^א-ת]/g, '');
 
 /** The Name is never read as written. style: 'hashem' | 'adonai'. */
 export function speakName(word, style) {
+  const short = bare(word).match(/^([ומשהכלב]*)יי$/);
+  if (short) return short[1] + (style === 'adonai' ? 'אדוני' : 'השם');
   const m = bare(word).match(/^([ומשהכלב]*)יהוה$/);
   if (!m) return word;
   const asElohim = /ה[ֹ\u0591-\u05af]*ו[\u0591-\u05af]*ִ/.test(word); // pointed to be read Elohim

@@ -8,7 +8,7 @@ export function header(route, openSettings) {
     h('button.skip-link', { type: 'button', onclick: () => { const m = document.querySelector('main h1, main'); m.tabIndex = -1; m.focus(); m.scrollIntoView(); } }, t('skipToContent')),
     h('a.brand', { href: '#home' },
       h('span.brand-mark', config.brand.he), h('span.brand-tag', t('tagline'))),
-    h('nav', { 'aria-label': t('menu') }, item('home', t('today')), item('books', t('books')), item('saved', t('saved')), item('more', t('moreTab'))),
+    h('nav', { 'aria-label': t('menu') }, item('home', t('today')), item('books', t('books')), item('blessings', t('blessTab')), item('saved', t('saved')), item('more', t('moreTab'))),
     h('div.tools', {},
       h('a.tool.wide-only', { href: '#search', 'aria-label': t('search') }, icon('search')),
       h('button.tool', { type: 'button', onclick: () => openSettings(), 'aria-label': t('display') }, icon('text')),

@@ -27,11 +27,13 @@ import { accessibilityPage } from './pages/accessibility.js';
 import { applyPrefs, isCalm } from './ui/prefs.js';
 import { redrawPlayer } from './ui/player.js';
 import { parashaPage } from './pages/parasha.js';
+import { blessingsPage } from './pages/blessings.js';
+import { blessingPage } from './pages/blessing.js';
 import { takeTarget } from './moments/view.js';
 import { openParasha } from './ui/parasha.js';
 import { aboutPage } from './pages/about.js';
 
-const PAGES = { more: morePage, privacy: privacyPage, terms: termsPage, home: homePage, books: booksPage, chapter: chapterPage, search: searchPage, saved: savedPage, about: aboutPage, accessibility: accessibilityPage, intro: opening, parasha: parashaPage };
+const PAGES = { more: morePage, privacy: privacyPage, terms: termsPage, home: homePage, books: booksPage, chapter: chapterPage, search: searchPage, saved: savedPage, about: aboutPage, accessibility: accessibilityPage, intro: opening, parasha: parashaPage, blessings: blessingsPage, blessing: blessingPage };
 /** First launch: the whole story. Later launches: a moment, or nothing at all when motion is unwanted. */
 function opening(route) {
   if (!route.launch || !introSeen()) return introPage();
