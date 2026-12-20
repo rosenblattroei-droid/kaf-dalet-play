@@ -92,5 +92,11 @@ addEventListener('hashchange', () => { document.querySelector('dialog.parasha')?
 addEventListener('keydown', (e) => { if (e.key === 'Escape' && parse().verse && !document.querySelector('dialog[open]')) document.querySelector('.panel-close')?.click(); });
 onChange((key) => { if (key === 'settings') { applyPrefs(); render(); } });
 if (!isNative()) registerServiceWorker();
+// iPhone: after the keyboard closes, the page can stay pushed up under the status bar. Nudge it back.
+addEventListener('focusout', () => setTimeout(() => {
+  if (document.activeElement?.matches?.('input, textarea, select')) return;
+  if ((visualViewport?.offsetTop ?? 0) > 0) scrollTo(scrollX, scrollY);
+  window.scrollBy(0, 0);
+}, 80));
 globalThis.caches?.delete('kd-remote-1').catch(() => {}); // texts kept by version 1.0.0 (1–3), no longer used
 Promise.all([init(), initMirror(), initQuiet()]).then(() => { initLang(render); applyPrefs(); syncPurchases(); return render(); }).catch(() => { app.textContent = t('loadError'); });
