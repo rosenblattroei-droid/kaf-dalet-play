@@ -1,17 +1,16 @@
-// The short opening for returning readers: today's scene rises, then the site opens by itself.
+// The short opening for returning readers: the first scene, the Creation, rises, then the site opens by itself.
 import { h } from '../ui/dom.js';
 import { config } from '../config.js';
 import { MOMENTS } from '../moments/list.js';
 import { MOMENT_SCENES } from '../moments/scenes.js';
-import { isoToday } from '../services/schedule.js';
 import { t, localName } from '../i18n/index.js';
 import { leaveIntro } from './intro.js';
 
 const RISE = 2000; const HOLD = 1100; const PATIENCE = 2500; const FADE = 900;
-const GENTLE = MOMENTS.filter((m) => m.id !== 'destruction');
+const FIRST = MOMENTS.find((m) => m.id === 'creation'); // the story always starts at its beginning
 
 export function quickIntro() {
-  const moment = GENTLE[Math.floor(Date.parse(isoToday()) / 86400000) % GENTLE.length]; const scene = MOMENT_SCENES[moment.scene];
+  const moment = FIRST; const scene = MOMENT_SCENES[moment.scene];
   const canvas = h('canvas.intro-canvas', { 'aria-hidden': 'true' });
   const words = h('div.moment-words', {}, h('h1', localName(moment.title)));
   const root = h('section.quick', { style: `--sky-a:${scene.sky[0]};--sky-b:${scene.sky[1]}`, 'aria-label': config.brand.he, onclick: () => end() },
