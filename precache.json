@@ -59,6 +59,7 @@
   "js/services/purchases.js",
   "js/services/quiet.js",
   "js/services/reminder.js",
+  "js/services/review.js",
   "js/services/sanitize.js",
   "js/services/schedule.js",
   "js/services/search.js",

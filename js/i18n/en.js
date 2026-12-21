@@ -26,6 +26,7 @@ export default {
   mapHint: "Each thread is a chapter. Tap to open it.",
   chapter: "Chapter",
   tapVerse: "Tap a verse to open its commentaries.",
+  rateApp: "Rate us in the App Store",
   markRead: "Mark as read",
   readDone: "Read",
   tab_commentary: "Commentators",

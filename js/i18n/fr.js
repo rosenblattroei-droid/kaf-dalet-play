@@ -26,6 +26,7 @@ export default {
   mapHint: "Chaque fil est un chapitre. Touchez pour l’ouvrir.",
   chapter: "Chapitre",
   tapVerse: "Touchez un verset pour ouvrir ses commentaires.",
+  rateApp: "Notez-nous sur l’App Store",
   markRead: "Marquer comme lu",
   readDone: "Lu",
   tab_commentary: "Commentateurs",

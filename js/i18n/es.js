@@ -26,6 +26,7 @@ export default {
   mapHint: "Cada hilo es un capítulo. Toca para abrirlo.",
   chapter: "Capítulo",
   tapVerse: "Toca un versículo para abrir sus comentarios.",
+  rateApp: "Valóranos en la App Store",
   markRead: "Marcar como leído",
   readDone: "Leído",
   tab_commentary: "Comentaristas",

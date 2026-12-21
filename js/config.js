@@ -12,6 +12,7 @@ export const config = {
   // While testing is true the app shows Google's sample ads, so nobody taps a real one by mistake.
   // Only the release build turns it off (LIVE_ADS=true in codemagic.yaml).
   ads: { enabled: true, testing: true, banner: 'ca-app-pub-5862967646722743/7337748040' },
+  appStoreId: '6849784187',
   removeAdsProduct: 'com.rrproductions.kafdalet.removeads',
   contactEmail: 'rrproductions.studio@outlook.com',
 };

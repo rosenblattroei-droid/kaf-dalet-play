@@ -26,6 +26,7 @@ export default {
   mapHint: "Каждая нить — глава. Нажмите, чтобы открыть.",
   chapter: "Глава",
   tapVerse: "Нажмите на стих, чтобы открыть комментарии.",
+  rateApp: "Оцените нас в App Store",
   markRead: "Отметить как прочитанное",
   readDone: "Прочитано",
   tab_commentary: "Комментаторы",

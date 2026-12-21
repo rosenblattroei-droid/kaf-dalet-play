@@ -26,6 +26,7 @@ export default {
   mapHint: "Jeder Faden ist ein Kapitel. Zum Öffnen tippen.",
   chapter: "Kapitel",
   tapVerse: "Tippen Sie auf einen Vers, um die Kommentare zu öffnen.",
+  rateApp: "Bewerte uns im App Store",
   markRead: "Als gelesen markieren",
   readDone: "Gelesen",
   tab_commentary: "Kommentatoren",

@@ -26,6 +26,7 @@ export default {
   mapHint: "כל חוט הוא פרק. נגיעה פותחת אותו.",
   chapter: "פרק",
   tapVerse: "נגיעה בפסוק פותחת את הפירושים עליו.",
+  rateApp: "דרגו אותנו בחנות",
   markRead: "סימון כנקרא",
   readDone: "נקרא",
   tab_commentary: "פרשנים",

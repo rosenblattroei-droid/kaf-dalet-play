@@ -35,7 +35,7 @@ export async function chapterPage({ book, chapter, verse }) {
 
   const name = `${bookName(book)} ${chapterLabel(chapter)}`;
   const place = { title: name, href: link(book, chapter) };
-  const finish = () => { if (!readChapters.all().has(index)) { readChapters.toggle(index); toast(t('finished')); } };
+  const finish = () => { if (!readChapters.all().has(index)) { readChapters.toggle(index); toast(t('finished')); maybeAskForReview(); } };
   const key = (v) => `${book.slug}-${chapter}-${v}`;
   const listen = h('div.listen-row', {}, listenButton(() => verses.map((raw, i) => ({ key: key(i + 1), lang: 'he', phrases: versePhrases(raw, settings.get().holyName) })),
     () => ({ ...place, from: verse ? verse - 1 : 0, done: finish }), t(verse ? 'listenFrom' : 'listen')),
@@ -62,6 +62,7 @@ export async function chapterPage({ book, chapter, verse }) {
     panel);
 }
 
+import { maybeAskForReview } from '../services/review.js';
 import { gematria } from '../services/text.js';
 const chapterLabelHe = gematria; // verse numbers stay in Hebrew letters beside the Hebrew text
 

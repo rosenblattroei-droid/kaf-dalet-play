@@ -10,6 +10,7 @@ import { removeAdsOffer, buyRemoveAds, restore } from '../services/purchases.js'
 import { streak } from '../services/streak.js';
 import { isoToday } from '../services/schedule.js';
 import { config } from '../config.js';
+import { reviewLink } from '../services/review.js';
 import { t } from '../i18n/index.js';
 
 const attempt = (work, failure = 'actionFailed') => async () => { try { await work(); } catch (e) { console.warn(e); toast(t(failure), 4000); } };
@@ -57,5 +58,5 @@ export function morePage() {
     h('section.more-group', {}, h('h2', t('habit')), h('p.streak', {}, icon('flame'), h('span', days > 1 ? t('streakDays', days) : t(days ? 'streakOne' : 'streakNone'))), reminder()),
     h('section.more-group', {}, h('h2', t('settings')), row(t('settings'), () => openSettings()), link(t('saved'), '#saved'), link(t('watchIntro'), '#intro')),
     h('section.more-group', {}, h('h2', t('myData')), h('p.hint', t('myDataText')), backup()), ads(),
-    h('section.more-group', {}, h('h2', t('info')), link(t('about'), '#about'), link(t('privacy'), '#privacy'), link(t('terms'), '#terms'), link(t('licences'), '#licences'), link(t('a11yPage'), '#accessibility'), link(t('contact'), `mailto:${config.contactEmail}`), h('p.hint', `${config.brand.he} ${config.version} · RR Productions`)));
+    h('section.more-group', {}, h('h2', t('info')), link(t('about'), '#about'), link(t('privacy'), '#privacy'), link(t('terms'), '#terms'), link(t('licences'), '#licences'), link(t('a11yPage'), '#accessibility'), isNative() ? h('a.more-row', { href: reviewLink(), target: '_blank', rel: 'noopener' }, h('span', t('rateApp')), icon('next')) : null, link(t('contact'), `mailto:${config.contactEmail}`), h('p.hint', `${config.brand.he} ${config.version} · RR Productions`)));
 }
