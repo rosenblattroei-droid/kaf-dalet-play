@@ -1,6 +1,7 @@
 // Looking things up: one blessing, the groups, and the search over blessings and foods.
 import { SHORT } from './short.js';
 import { MORE } from './more.js';
+import { NOT_KOSHER } from './not-kosher.js';
 import { LONG, DAY_NAME, ending } from './long.js';
 import { FOODS } from './foods.js';
 import { normalize } from '../services/text.js';
@@ -55,5 +56,5 @@ export function find(text) {
   const names = (f) => [f.he, f.en, ...f.more];
   // an item found by another name is shown under the name that was typed
   const shown = (f) => { const alias = f.more.find((n) => score([n], q) < score([f.he, f.en], q)); return alias ? { ...f, alias } : f; };
-  return { foods: rank(FOODS, names, q).map(shown), blessings: rank(BLESSINGS, (b) => [b.title.he, b.title.en], q) };
+  return { foods: rank([...FOODS, ...NOT_KOSHER], names, q).map(shown), blessings: rank(BLESSINGS, (b) => [b.title.he, b.title.en], q) };
 }

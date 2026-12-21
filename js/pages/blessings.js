@@ -2,6 +2,7 @@
 import { h, icon } from '../ui/dom.js';
 import { GROUPS, inGroup, getBlessing, find } from '../blessings/index.js';
 import { NOTES, AFTER, blessingsFor } from '../blessings/foods.js';
+import { NOT_KOSHER_NOTE } from '../blessings/not-kosher.js';
 import { nusachPicker, blessingText, currentNusach, reviewNote } from '../ui/blessing.js';
 import { load, save } from '../services/store.js';
 import { t, localName, hebrewScript } from '../i18n/index.js';
@@ -12,6 +13,7 @@ const FIRST = ['hamotzi', 'mezonot', 'gefen', 'etz', 'adama', 'shehakol'];
 
 /** The full answer for one food: what to say before, the words themselves, and what to say after. */
 function answer(food) {
+  if (food.forbidden) return h('article.answer', {}, h('h2', hebrewScript() ? food.alias ?? food.he : food.en), h('p.answer-note', localName(NOT_KOSHER_NOTE)));
   const { before, after } = blessingsFor(food, currentNusach()); const b = getBlessing(before); const [id, tick] = AFTER[after];
   return h('article.answer', {},
     h('h2', hebrewScript() ? food.alias ?? food.he : food.en),

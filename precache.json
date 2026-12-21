@@ -7,6 +7,7 @@
   "js/blessings/index.js",
   "js/blessings/long.js",
   "js/blessings/more.js",
+  "js/blessings/not-kosher.js",
   "js/blessings/parts.js",
   "js/blessings/short.js",
   "js/config.js",
