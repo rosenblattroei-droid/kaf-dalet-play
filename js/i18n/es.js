@@ -212,7 +212,7 @@ export default {
   chooseNusach: "Esta bendición tiene varias versiones. Elige la tuya y se guardará. Mientras tanto se muestra el rito ashkenaz.",
   before: "Antes",
   after: "Después",
-  afterIf: "Después, si se tomó la cantidad requerida",
+  afterIf: "Después de comer (si se tomó la cantidad suficiente)",
   bg_food: "Comida y bebida",
   bg_day: "Cada día",
   bg_nature: "Viajes y naturaleza",

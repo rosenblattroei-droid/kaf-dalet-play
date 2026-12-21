@@ -212,7 +212,7 @@ export default {
   chooseNusach: "Cette bénédiction existe en plusieurs versions. Choisissez la vôtre, elle sera retenue. D’ici là, c’est le rite ashkénaze.",
   before: "Avant",
   after: "Après",
-  afterIf: "Après, si la quantité requise a été consommée",
+  afterIf: "Après le repas (si la quantité suffisante a été prise)",
   bg_food: "Nourriture et boissons",
   bg_day: "Au quotidien",
   bg_nature: "Voyage et nature",

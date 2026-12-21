@@ -212,7 +212,7 @@ export default {
   chooseNusach: "This blessing has several versions. Choose yours and it will be remembered. Ashkenaz is shown until then.",
   before: "Before",
   after: "After",
-  afterIf: "After, if you had the required amount",
+  afterIf: "After eating (if you had enough to require it)",
   bg_food: "Food and drink",
   bg_day: "Every day",
   bg_nature: "Journeys and nature",

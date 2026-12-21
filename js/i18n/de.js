@@ -212,7 +212,7 @@ export default {
   chooseNusach: "Für diesen Segen gibt es mehrere Fassungen. Wählen Sie Ihre, sie wird gespeichert. Bis dahin wird Aschkenas gezeigt.",
   before: "Davor",
   after: "Danach",
-  afterIf: "Danach, wenn die nötige Menge verzehrt wurde",
+  afterIf: "Nach dem Essen (wenn genug gegessen oder getrunken wurde)",
   bg_food: "Essen und Trinken",
   bg_day: "Jeden Tag",
   bg_nature: "Reise und Natur",
