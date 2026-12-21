@@ -1,6 +1,6 @@
 // One small banner, only in the app, only in places that are not scripture, and never on holy days.
 import { config } from '../config.js';
-import { plugins, isNative } from './native.js';
+import { plugins, isNative, platform } from './native.js';
 import { isQuiet } from './quiet.js';
 import { load } from './store.js';
 
@@ -21,7 +21,7 @@ async function prepare() {
   if (info.status === 'REQUIRED' && info.isConsentFormAvailable) info = await AdMob.showConsentForm();
   privacyForm = info.privacyOptionsRequirementStatus === 'REQUIRED';
   if (!info.canRequestAds) return null;
-  if ((await AdMob.trackingAuthorizationStatus()).status === 'notDetermined') await AdMob.requestTrackingAuthorization();
+  if (platform() === 'ios' && (await AdMob.trackingAuthorizationStatus()).status === 'notDetermined') await AdMob.requestTrackingAuthorization();
   await AdMob.initialize({ maxAdContentRating: 'General' });
   await AdMob.addListener('bannerAdSizeChanged', ({ height }) => room(wanted ? height : 0));
   await AdMob.addListener('bannerAdFailedToLoad', () => room(0));
@@ -34,8 +34,9 @@ async function apply() {
   if (wanted) {
     const AdMob = await (ready ??= prepare().catch((e) => { console.warn('Ads unavailable', e); return null; }));
     if (!AdMob || !wanted) return;
-    const { status } = await AdMob.trackingAuthorizationStatus();
-    await AdMob.showBanner({ adId: config.ads.banner, adSize: 'ADAPTIVE_BANNER', position: 'BOTTOM_CENTER', margin: TAB_BAR, isTesting: config.ads.testing, npa: status !== 'authorized' });
+    // Apple's tracking permission exists only on iPhone; on Android consent comes from the form above.
+    const status = platform() === 'ios' ? (await AdMob.trackingAuthorizationStatus()).status : 'authorized';
+    await AdMob.showBanner({ adId: config.ads.banner[platform()], adSize: 'ADAPTIVE_BANNER', position: 'BOTTOM_CENTER', margin: TAB_BAR, isTesting: config.ads.testing, npa: status !== 'authorized' });
     shown = true;
   } else {
     const AdMob = await ready; shown = false; room(0); await AdMob?.removeBanner();

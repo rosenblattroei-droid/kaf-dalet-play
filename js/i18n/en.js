@@ -26,7 +26,7 @@ export default {
   mapHint: "Each thread is a chapter. Tap to open it.",
   chapter: "Chapter",
   tapVerse: "Tap a verse to open its commentaries.",
-  rateApp: "Rate us in the App Store",
+  rateApp: "Rate us in the store",
   leaders: "Reading leaderboard",
   leadersText: "Apple’s Game Center board. You appear only if you join, under your Game Center name, and only the number of chapters you read is sent. You can leave at any time.",
   leadersJoin: "Show me on the leaderboard",

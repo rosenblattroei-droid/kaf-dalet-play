@@ -26,7 +26,7 @@ export default {
   mapHint: "Jeder Faden ist ein Kapitel. Zum Öffnen tippen.",
   chapter: "Kapitel",
   tapVerse: "Tippen Sie auf einen Vers, um die Kommentare zu öffnen.",
-  rateApp: "Bewerte uns im App Store",
+  rateApp: "Bewerte uns im Store",
   leaders: "Lese-Bestenliste",
   leadersText: "Die Bestenliste von Apples Game Center. Du erscheinst nur, wenn du beitrittst, unter deinem Game-Center-Namen, und gesendet wird nur die Zahl gelesener Kapitel. Du kannst jederzeit austreten.",
   leadersJoin: "Mich in der Bestenliste zeigen",

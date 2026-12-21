@@ -26,7 +26,7 @@ export default {
   mapHint: "Chaque fil est un chapitre. Touchez pour l’ouvrir.",
   chapter: "Chapitre",
   tapVerse: "Touchez un verset pour ouvrir ses commentaires.",
-  rateApp: "Notez-nous sur l’App Store",
+  rateApp: "Notez-nous dans la boutique",
   leaders: "Classement de lecture",
   leadersText: "Le classement Game Center d’Apple. Vous n’y apparaissez que si vous le rejoignez, sous votre nom Game Center, et seul le nombre de chapitres lus est envoyé. Vous pouvez le quitter à tout moment.",
   leadersJoin: "M’afficher dans le classement",

@@ -1,11 +1,11 @@
 // Reading leaderboard through Apple Game Center. Off until the reader joins; only then is
 // the number of chapters read sent to Apple, under the reader's own Game Center name.
-import { plugins, isNative } from './native.js';
+import { plugins, isNative, platform } from './native.js';
 import { settings, onChange, load } from './store.js';
 import { config } from '../config.js';
 
 const board = () => config.leaderboard;
-const isApple = () => isNative() && globalThis.Capacitor?.getPlatform?.() === 'ios';
+const isApple = () => isNative() && platform() === 'ios';
 
 /** Whether the leaderboard can be offered here (the iPhone app for now). */
 export const leadersAvailable = () => isApple() && !!board();

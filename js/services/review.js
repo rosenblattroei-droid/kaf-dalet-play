@@ -1,7 +1,7 @@
 // Asks for a store rating at a good moment: after finishing a chapter, once the reader
 // has come back on a few days. The system decides whether the window really shows
 // (Apple caps it at three times a year), so asking rarely keeps it meaningful.
-import { plugins, isNative } from './native.js';
+import { plugins, isNative, platform } from './native.js';
 import { load, save } from './store.js';
 import { config } from '../config.js';
 
@@ -26,4 +26,6 @@ export async function maybeAskForReview() {
 }
 
 /** The store page where the reader can write a review themselves. */
-export const reviewLink = () => `https://apps.apple.com/app/id${config.appStoreId}?action=write-review`;
+export const reviewLink = () => (platform() === 'android'
+  ? `https://play.google.com/store/apps/details?id=${config.androidPackage}`
+  : `https://apps.apple.com/app/id${config.appStoreId}?action=write-review`);

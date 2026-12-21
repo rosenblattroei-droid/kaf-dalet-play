@@ -11,8 +11,9 @@ export const config = {
   legalDraft: false, // true shows a "draft" line on the legal pages
   // While testing is true the app shows Google's sample ads, so nobody taps a real one by mistake.
   // Only the release build turns it off (LIVE_ADS=true in codemagic.yaml).
-  ads: { enabled: true, testing: true, banner: 'ca-app-pub-5862967646722743/7337748040' },
+  ads: { enabled: true, testing: true, banner: { ios: 'ca-app-pub-5862967646722743/7337748040', android: 'ca-app-pub-5862967646722743/6658783701' } },
   appStoreId: '6849784187',
+  androidPackage: 'com.rrproductions.kafdalet',
   leaderboard: 'kafdalet.chapters',
   removeAdsProduct: 'com.rrproductions.kafdalet.removeads',
   contactEmail: 'rrproductions.studio@outlook.com',

@@ -26,7 +26,7 @@ export default {
   mapHint: "Cada hilo es un capítulo. Toca para abrirlo.",
   chapter: "Capítulo",
   tapVerse: "Toca un versículo para abrir sus comentarios.",
-  rateApp: "Valóranos en la App Store",
+  rateApp: "Valóranos en la tienda",
   leaders: "Clasificación de lectura",
   leadersText: "La clasificación de Game Center de Apple. Solo apareces si te unes, con tu nombre de Game Center, y solo se envía el número de capítulos leídos. Puedes salir cuando quieras.",
   leadersJoin: "Mostrarme en la clasificación",
