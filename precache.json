@@ -54,6 +54,7 @@
   "js/services/backup.js",
   "js/services/commentary.js",
   "js/services/hebrew-day.js",
+  "js/services/leaders.js",
   "js/services/native.js",
   "js/services/parasha.js",
   "js/services/purchases.js",

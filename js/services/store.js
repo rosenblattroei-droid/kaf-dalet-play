@@ -29,7 +29,7 @@ export const onChange = (fn) => { listeners.add(fn); return () => listeners.dele
 
 export const settings = {
   defaults: { text: 'nikud', size: 1, translation: 'auto', rashiScript: false, layout: 'verses',
-    contrast: false, calm: false, readable: false, big: false, reminder: '', rate: 0.8, voice: '', holyName: 'hashem', nusach: '' },
+    contrast: false, calm: false, readable: false, big: false, reminder: '', rate: 0.8, voice: '', holyName: 'hashem', nusach: '', leaderboard: false },
   get() { return { ...this.defaults, ...load('settings', {}) }; },
   set(patch) { save('settings', { ...this.get(), ...patch }); },
   /** Change without redrawing the page. */

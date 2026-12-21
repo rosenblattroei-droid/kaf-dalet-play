@@ -13,6 +13,7 @@ export const config = {
   // Only the release build turns it off (LIVE_ADS=true in codemagic.yaml).
   ads: { enabled: true, testing: true, banner: 'ca-app-pub-5862967646722743/7337748040' },
   appStoreId: '6849784187',
+  leaderboard: 'kafdalet.chapters',
   removeAdsProduct: 'com.rrproductions.kafdalet.removeads',
   contactEmail: 'rrproductions.studio@outlook.com',
 };
