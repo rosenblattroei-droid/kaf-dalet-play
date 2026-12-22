@@ -5,7 +5,7 @@ const listeners = new Set();
 let mirror = () => {};
 export const setMirror = (fn) => { mirror = fn; };
 /** Everything the reader owns; used for backup and erasing. */
-export const KEYS = ['settings', 'lang', 'read', 'days', 'aliyot', 'saved', 'last', 'introSeen', 'tab', 'reviewAsked'];
+export const KEYS = ['settings', 'lang', 'read', 'days', 'aliyot', 'saved', 'last', 'storySeen', 'tab', 'reviewAsked'];
 
 export function load(key, fallback) {
   if (memory.has(key)) return memory.get(key) ?? fallback;

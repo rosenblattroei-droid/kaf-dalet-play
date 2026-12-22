@@ -14,8 +14,7 @@ import { booksPage } from './pages/books.js';
 import { chapterPage } from './pages/chapter.js';
 import { searchPage } from './pages/search.js';
 import { savedPage } from './pages/saved.js';
-import { introPage, introSeen, openedToday } from './pages/intro.js';
-import { quickIntro } from './pages/quick-intro.js';
+import { introPage, storySeen } from './pages/intro.js';
 import { morePage } from './pages/more.js';
 import { privacyPage, termsPage } from './pages/legal.js';
 import { licencesPage } from './pages/licences.js';
@@ -26,7 +25,7 @@ import { syncPurchases } from './services/purchases.js';
 import { watchLeaders } from './services/leaders.js';
 import { isNative } from './services/native.js';
 import { accessibilityPage } from './pages/accessibility.js';
-import { applyPrefs, isCalm } from './ui/prefs.js';
+import { applyPrefs } from './ui/prefs.js';
 import { redrawPlayer } from './ui/player.js';
 import { parashaPage } from './pages/parasha.js';
 import { blessingsPage } from './pages/blessings.js';
@@ -36,13 +35,9 @@ import { openParasha } from './ui/parasha.js';
 import { shabbatPage } from './pages/shabbat.js';
 import { aboutPage } from './pages/about.js';
 
-const PAGES = { more: morePage, privacy: privacyPage, terms: termsPage, licences: licencesPage, home: homePage, books: booksPage, chapter: chapterPage, search: searchPage, saved: savedPage, about: aboutPage, accessibility: accessibilityPage, intro: opening, parasha: parashaPage, blessings: blessingsPage, shabbat: shabbatPage, blessing: blessingPage };
-/** First launch ever: the whole story. First launch of a day: a moment. Otherwise straight to today's page. */
-const skipOpening = (route) => route.page === 'intro' && route.launch && introSeen() && (isCalm() || openedToday());
-function opening(route) {
-  if (!route.launch || !introSeen()) return introPage();
-  return quickIntro();
-}
+const PAGES = { more: morePage, privacy: privacyPage, terms: termsPage, licences: licencesPage, home: homePage, books: booksPage, chapter: chapterPage, search: searchPage, saved: savedPage, about: aboutPage, accessibility: accessibilityPage, intro: introPage, parasha: parashaPage, blessings: blessingsPage, shabbat: shabbatPage, blessing: blessingPage };
+/** The first launch opens with the whole story; after that, straight to today's page. */
+const skipOpening = (route) => route.launch && storySeen();
 const app = document.getElementById('app');
 let previous = null;
 let drawing = 0;

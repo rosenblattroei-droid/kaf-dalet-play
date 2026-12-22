@@ -24,6 +24,6 @@ export function installButton() {
 
 export function registerServiceWorker() {
   if ('serviceWorker' in navigator && window.top === window && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-    navigator.serviceWorker.register('sw.js').catch((e) => console.warn('Offline mode unavailable', e));
+    try { navigator.serviceWorker.register('sw.js').catch((e) => console.warn('Offline mode unavailable', e)); } catch (e) { console.warn('Offline mode unavailable', e); }
   }
 }
