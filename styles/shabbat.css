@@ -1,0 +1,10 @@
+/* Shabbat times: the home card and the page share one dusk. */
+.shabbat-card, .shabbat-hero { background: linear-gradient(120deg, #10183f, #3a2a6b 60%, #8a4a52); color: #fff; }
+.shabbat-card { display: block; text-decoration: none; } .shabbat-card .portion-in > * { color: inherit; } .shabbat-card .button { color: #12297a; }
+.shabbat-card h2, .shabbat-hero h1 { display: flex; align-items: center; gap: 10px; color: #fff; } .icon-candle { color: #ffd27a; flex: none; }
+.shabbat-times { display: flex; gap: 36px; } .shabbat-times p { display: grid; gap: 2px; margin: 0; } .shabbat-times span { font-size: 15px; } .shabbat-times strong { font-size: 34px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.shabbat-hero { padding: 36px var(--gutter); text-align: center; } .shabbat-hero h1 { justify-content: center; margin-block: 6px 22px; } .shabbat-hero h1 .icon { width: 34px; height: 34px; }
+.shabbat-hero .shabbat-times { justify-content: center; } .shabbat-hero .shabbat-times strong { font-size: 52px; } .shabbat-tam { margin: 18px auto 0; font-size: 15px; max-width: 46ch; }
+.shabbat-place { display: grid; gap: 14px; margin-bottom: 12px; } .shabbat-place label { display: flex; align-items: center; justify-content: space-between; gap: 16px; font-weight: 600; } .shabbat-place select { font-weight: 400; min-width: 55%; max-width: 65%; }
+.shabbat h2 { font-size: 24px; margin-block: 28px 8px; } .shabbat-list { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; margin-bottom: 16px; } .shabbat-list :is(th, td) { text-align: start; padding: 12px 4px; border-bottom: 1px solid var(--line); } .shabbat-list th { font-weight: 500; } .shabbat-list thead th { font-size: 14px; color: var(--soft); }
+.shabbat-place > .button { justify-content: center; text-align: center; }

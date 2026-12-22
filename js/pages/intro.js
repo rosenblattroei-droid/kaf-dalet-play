@@ -10,6 +10,8 @@ import { config } from '../config.js';
 import { t, localName } from '../i18n/index.js';
 
 const SCREENS_PER_STOP = 0.8;
+const REST = 260; // ms without scrolling before the book settles on a whole scene
+const PEEK_AFTER = 2200; // ms before the closed cover hints that it opens
 const words = (event) => localName(event.text);
 
 function caption(event) {
@@ -50,14 +52,28 @@ export async function introPage() {
   } catch (e) { console.warn('3D unavailable', e); return stillStory(); }
 
   let stage; let position = 0; let shown = -1; let before = performance.now();
+  let touching = false; let forward = true; let last = scrollY; let moved = performance.now(); const opened = moved;
+  const down = () => { touching = true; }; const up = () => { touching = false; moved = performance.now(); };
+  view.addEventListener('touchstart', down, { passive: true }); view.addEventListener('touchend', up); view.addEventListener('touchcancel', up);
+  view.addEventListener('click', (e) => { if (!e.target.closest('button, a')) goTo(Math.min(LAST, Math.round(position) + 1)); });
+  /** Never leaves the reader in front of an empty book between two scenes. */
+  function settle(now, wanted) {
+    if (scrollY !== last) { forward = scrollY > last; last = scrollY; moved = now; return; }
+    const part = wanted - Math.floor(wanted);
+    if (touching || now - moved < REST || part < 0.02 || part > 0.98) return;
+    moved = now; goTo(forward ? (part > 0.15 ? Math.ceil(wanted) : Math.floor(wanted)) : (part < 0.85 ? Math.floor(wanted) : Math.ceil(wanted)));
+  }
+  /** Until the first scroll, the cover lifts a little now and then. */
+  const peek = (now) => { const s = now - opened - PEEK_AFTER; return position > 0.001 || s < 0 ? 0 : 0.42 * Math.max(0, Math.sin(s / 700)) ** 2 * (s % 6600 < 2200 ? 1 : 0); };
   function frame(now) {
     if (!canvas.isConnected) { stage.dispose(); removeEventListener('resize', onResize); return; }
     requestAnimationFrame(frame);
     if (document.hidden) return;
     const wanted = Math.min(LAST, Math.max(0, (scrollY - root.offsetTop) / step()));
+    settle(now, wanted);
     const dt = Math.min(0.1, (now - before) / 1000); before = now;
     position += (wanted - position) * (1 - Math.exp(-dt * 9)); if (Math.abs(wanted - position) < 0.0004) position = wanted;
-    stage.render(position, now / 1000);
+    stage.render(position + peek(now), now / 1000);
     view.style.setProperty('--sky-a', stage.sky[0]); view.style.setProperty('--sky-b', stage.sky[1]);
     const near = Math.round(position); const off = Math.abs(position - near); const active = near === 0 ? (position < 0.22 ? 0 : -1) : off < 0.3 ? near : -1;
     if (active !== shown) {
