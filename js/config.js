@@ -15,6 +15,7 @@ export const config = {
   appStoreId: '6849784187',
   androidPackage: 'com.rrproductions.kafdalet',
   leaderboard: 'kafdalet.chapters',
-  removeAdsProduct: 'com.rrproductions.kafdalet.removeads',
+  // The monthly subscription without ads. The same id in both stores; plan is the base plan's id in Google Play.
+  noAds: { product: 'com.rrproductions.kafdalet.noads.monthly', plan: 'monthly' },
   contactEmail: 'rrproductions.studio@outlook.com',
 };

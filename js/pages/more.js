@@ -6,7 +6,7 @@ import { isNative } from '../services/native.js';
 import { setReminder } from '../services/reminder.js';
 import { exportBackup, importBackup, eraseAll } from '../services/backup.js';
 import { adsRemoved, hasPrivacyForm, openPrivacyForm, hideAds, isPreview } from '../services/ads.js';
-import { removeAdsOffer, buyRemoveAds, restore } from '../services/purchases.js';
+import { manageSubscription, noAdsOffer, restore, subscribe } from '../services/purchases.js';
 import { streak } from '../services/streak.js';
 import { isoToday } from '../services/schedule.js';
 import { config } from '../config.js';
@@ -57,12 +57,19 @@ function backup() {
 
 function ads() {
   if (!config.ads.enabled || !(isNative() || isPreview())) return null;
-  const buy = h('div');
-  if (adsRemoved()) buy.append(h('p', t('adsGone')));
-  else removeAdsOffer().then((p) => p && buy.append(row(`${t('removeAds')} · ${p.priceString}`, attempt(async () => { await buyRemoveAds(); if (adsRemoved()) { hideAds(); buy.replaceChildren(h('p', t('adsGone'))); } }))));
+  const plan = h('div');
+  const show = () => {
+    if (adsRemoved()) { hideAds(); plan.replaceChildren(h('p', t('adsGone')), row(t('manageSub'), attempt(async () => { await manageSubscription(); show(); }))); return; }
+    plan.replaceChildren();
+    noAdsOffer().then((offer) => offer && !adsRemoved() && plan.replaceChildren(
+      row(t('noAdsMonthly', offer.priceString), attempt(async () => { await subscribe(); show(); })),
+      // The stores require the terms of a subscription beside its button.
+      h('p.hint', t('subTerms', offer.priceString), ' ', h('a', { href: '#terms' }, t('terms')), ' · ', h('a', { href: '#privacy' }, t('privacy')))));
+  };
+  show();
   const mail = `mailto:${config.contactEmail}?subject=${encodeURIComponent(`Ad report, Kaf-Dalet ${config.version}`)}&body=${encodeURIComponent(`${t('reportAdBody')}\n\n${new Date().toISOString()}`)}`;
-  return h('section.more-group', {}, h('h2', t('ads')), h('p.hint', t('adsPromise')), buy,
-    isNative() ? row(t('restore'), attempt(async () => { await restore(); toast(t(adsRemoved() ? 'adsGone' : 'nothingToRestore')); })) : null,
+  return h('section.more-group', {}, h('h2', t('ads')), h('p.hint', t('adsPromise')), plan,
+    isNative() ? row(t('restore'), attempt(async () => { await restore(); show(); toast(t(adsRemoved() ? 'adsGone' : 'nothingToRestore')); })) : null,
     hasPrivacyForm() ? row(t('adChoices'), attempt(openPrivacyForm)) : null, link(t('reportAd'), mail));
 }
 
