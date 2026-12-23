@@ -10,3 +10,6 @@
 @media (min-width: 700px) { .tabbar { display: none; } }
 .licence { border-top: 1px solid var(--line); } .licence summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; cursor: pointer; } .licence-text { white-space: pre-line; overflow-wrap: anywhere; font-size: 14px; line-height: 1.6; padding-bottom: 16px; }
 .remind-card { background: var(--wash); border-bottom: 1px solid var(--line); } .remind-card h2 { margin-bottom: 4px; } .remind-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; } .remind-row input { min-height: 46px; border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; background: var(--bg); }
+
+.offer-card { margin-block: 18px 24px; padding: 20px; border: 1px solid var(--line); border-radius: 14px; background: var(--wash); } .offer-card h2 { font-size: 24px; margin-bottom: 4px; } .offer-card .button { width: 100%; margin-top: 14px; justify-content: center; text-align: center; } .offer-card .hint { margin: 12px 0 0; }
+.offer-line { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; padding: 8px var(--gutter, 20px); border-bottom: 1px solid var(--line); color: var(--ink); font-weight: 500; text-decoration: none; } .offer-card[hidden], .offer-line[hidden] { display: none; }

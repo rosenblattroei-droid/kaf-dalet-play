@@ -91,6 +91,7 @@
   "js/ui/header.js",
   "js/ui/install.js",
   "js/ui/month-grid.js",
+  "js/ui/no-ads.js",
   "js/ui/parasha.js",
   "js/ui/player.js",
   "js/ui/prefs.js",
