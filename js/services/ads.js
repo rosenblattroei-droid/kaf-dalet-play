@@ -4,7 +4,8 @@ import { plugins, isNative, platform } from './native.js';
 import { isQuiet } from './quiet.js';
 import { load } from './store.js';
 
-const PAGES = new Set(['home', 'books', 'search', 'saved', 'more']);
+// Never beside scripture, blessings or prayers.
+const PAGES = new Set(['home', 'books', 'search', 'saved', 'more', 'shabbat']);
 const TAB_BAR = 60;
 export const adsRemoved = () => load('noAds', false);
 /** A preview inside a chat shows where the banner would sit. */
