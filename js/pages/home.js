@@ -14,6 +14,7 @@ import { currentParasha } from '../services/parasha.js';
 import { rangeLabel, shabbatDate } from '../ui/parasha.js';
 import { warmUp } from '../services/commentary.js';
 import { calendarCard } from '../ui/calendar.js';
+import { reminderCard } from '../ui/reminder-card.js';
 import { shabbatCard } from '../ui/shabbat.js';
 import { config } from '../config.js';
 
@@ -37,6 +38,7 @@ export async function homePage() {
 
   setTimeout(() => warmUp(book, chapter), 3000);
   return [
+    reminderCard(),
     h('section.hero', {},
       h('div.hero-text', {},
         h('p.status-line', status),

@@ -22,6 +22,8 @@ import { placeAds } from './services/ads.js';
 import { initQuiet } from './services/quiet.js';
 import { initMirror } from './services/backup.js';
 import { syncPurchases } from './services/purchases.js';
+import { renewReminders } from './services/reminder.js';
+import { countVisit, maybeAskForReview } from './services/review.js';
 import { watchLeaders } from './services/leaders.js';
 import { isNative } from './services/native.js';
 import { accessibilityPage } from './pages/accessibility.js';
@@ -69,6 +71,7 @@ async function render() {
   placeAds(route);
   moveFocus(route, sameChapter, focusId);
   if (route.page === 'home') openParasha();
+  if (route.page === 'home' && previous && !['home', 'intro'].includes(previous.page)) maybeAskForReview(); // back from something they came for
   previous = route;
 }
 
@@ -97,4 +100,4 @@ addEventListener('focusout', () => setTimeout(() => {
   window.scrollBy(0, 0);
 }, 80));
 globalThis.caches?.delete('kd-remote-1').catch(() => {}); // texts kept by version 1.0.0 (1–3), no longer used
-Promise.all([init(), initMirror(), initQuiet()]).then(() => { initLang(render); applyPrefs(); syncPurchases(); watchLeaders(); return render(); }).catch(() => { app.textContent = t('loadError'); });
+Promise.all([init(), initMirror(), initQuiet()]).then(() => { initLang(render); applyPrefs(); syncPurchases(); watchLeaders(); countVisit(); renewReminders(); return render(); }).catch(() => { app.textContent = t('loadError'); });

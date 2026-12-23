@@ -3,7 +3,7 @@ import { h, icon, toast } from '../ui/dom.js';
 import { openSettings } from '../ui/settings.js';
 import { settings, load } from '../services/store.js';
 import { isNative } from '../services/native.js';
-import { setReminder } from '../services/reminder.js';
+import { USUAL_TIME, setReminder } from '../services/reminder.js';
 import { exportBackup, importBackup, eraseAll } from '../services/backup.js';
 import { adsRemoved, hasPrivacyForm, openPrivacyForm, hideAds, isPreview } from '../services/ads.js';
 import { manageSubscription, noAdsOffer, restore, subscribe } from '../services/purchases.js';
@@ -20,7 +20,7 @@ const link = (text, href) => h('a.more-row', { href }, h('span', text), icon('ne
 
 function reminder() {
   if (!isNative() && !isPreview()) return h('p.hint', t('reminderApp'));
-  const time = h('input', { id: 'reminder-time', type: 'time', value: settings.get().reminder || '08:00', 'aria-label': t('reminderTime'), onchange: () => on.checked && apply() });
+  const time = h('input', { id: 'reminder-time', type: 'time', value: settings.get().reminder || USUAL_TIME, 'aria-label': t('reminderTime'), onchange: () => on.checked && apply() });
   const on = h('input', { id: 'reminder-on', type: 'checkbox', checked: !!settings.get().reminder, onchange: () => apply() });
   const apply = attempt(async () => {
     if (isPreview()) { toast(t('reminderApp'), 4000); on.checked = false; return; }

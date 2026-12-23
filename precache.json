@@ -95,6 +95,7 @@
   "js/ui/player.js",
   "js/ui/prefs.js",
   "js/ui/read.js",
+  "js/ui/reminder-card.js",
   "js/ui/settings.js",
   "js/ui/shabbat.js",
   "js/ui/share.js",
