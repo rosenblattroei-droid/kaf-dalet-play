@@ -10,6 +10,9 @@ const noon = (iso) => new Date(`${iso}T12:00:00Z`);
 const intl = (options, code = lang()) => new Intl.DateTimeFormat(code === 'yi' ? 'he' : code, { timeZone: 'UTC', ...options });
 const hebrewMonth = (iso) => intl({ calendar: 'hebrew', month: 'long', day: 'numeric' }).formatToParts(noon(iso)).find((x) => x.type === 'month').value;
 const letters = (n) => { const g = gematria(n); return g.length > 1 ? `${g.slice(0, -1)}״${g.slice(-1)}` : `${g}׳`; };
+/** The day's number in the reader's alphabet: Hebrew letters, or digits. */
+export const hebrewLetters = (n) => (hebrewScript() ? letters(n) : String(n));
+export const weekdayLetters = () => Array.from({ length: 7 }, (_, i) => intl({ weekday: hebrewScript() ? 'narrow' : 'short' }).format(noon(`2026-12-${20 + i}`)));
 export const hebrewDate = (iso) => (hebrewScript() ? `${letters(hebrewDay(iso).day)} ב${hebrewMonth(iso).replace(/^ב/, '')}` : `${hebrewDay(iso).day} ${hebrewMonth(iso)}`);
 export const dayName = (iso) => formatDate(noon(iso)).split(',')[0];
 export const eventName = (e) => (e.month ? `${localName(NAMES.rosh)} ${hebrewMonth(e.month)}` : localName(NAMES[e.id]));
