@@ -1,7 +1,7 @@
 // Moves the reader through the story one stop at a time. Nothing moves by itself, and one gesture is never more than one stop.
-const SMOOTH = 0.36; // seconds: how softly the book follows
+const SMOOTH = 0.58; // seconds: how softly the book follows
 const SWIPE = 36; const LIFT = 0.3; // px that count as a swipe; how far the page lifts under a finger
-const BUSY = 0.4; // while the book is still further than this from its stop, another gesture is ignored
+const BUSY = 0.6; // while the book is still further than this from its stop, another gesture is ignored
 const WHEEL_REST = 160;
 
 export class Journey {
