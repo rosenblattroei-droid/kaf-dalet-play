@@ -1,7 +1,7 @@
 // Hash routes: (none)/#intro #home #parasha #books #search #saved #about #genesis-3 #genesis-3-15
 import { getBook } from './services/tanakh.js';
 
-const PAGES = ['home', 'books', 'search', 'saved', 'about', 'intro', 'parasha', 'blessings', 'shabbat', 'accessibility', 'more', 'privacy', 'terms', 'licences'];
+const PAGES = ['home', 'books', 'search', 'saved', 'about', 'intro', 'parasha', 'blessings', 'shabbat', 'calendar', 'accessibility', 'more', 'privacy', 'terms', 'licences'];
 
 export function parse(hash = location.hash) {
   const id = hash.slice(1);

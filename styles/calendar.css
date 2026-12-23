@@ -1,0 +1,9 @@
+/* The calendar of festivals, fasts, national days and school holidays */
+.calendar-card { display: block; text-decoration: none; color: inherit; border-block: 1px solid var(--line); } .calendar-card h2 { display: flex; align-items: center; gap: 10px; } .icon-calendar { flex: none; }
+.cal-title { font-size: 28px; } .cal-filters { margin-block: 14px 4px; }
+.cal-months section > h2 { font-size: 20px; color: var(--soft); margin-block: 26px 4px; } .cal-item { display: flex; justify-content: space-between; align-items: start; gap: 14px; padding: 14px 0 14px 14px; padding-inline: 14px 0; border-bottom: 1px solid var(--line); border-inline-start: 4px solid var(--line); }
+.cal-item h3 { font-size: 20px; margin-bottom: 4px; } .cal-times { display: flex; flex-wrap: wrap; gap: 2px 18px; margin-top: 6px; font-variant-numeric: tabular-nums; font-weight: 500; }
+.cal-feast { border-inline-start-color: #c8932f; } .cal-mid, .cal-day { border-inline-start-color: #e3c27a; } .cal-fast { border-inline-start-color: #6b6f86; } .cal-israel { border-inline-start-color: var(--tekhelet); } .cal-school { border-inline-start-color: #3f9a6b; }
+.cal-badge { flex: none; padding: 3px 12px; border-radius: 99px; background: var(--pick); font-size: 14px; font-weight: 600; }
+.cal-rosh h3 { font-size: 17px; font-weight: 500; }
+.cal-filters button[aria-pressed="true"] { background: var(--tekhelet); color: #fff; }

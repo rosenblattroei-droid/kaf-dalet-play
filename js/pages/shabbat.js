@@ -22,7 +22,7 @@ export function shabbatPage() {
   return [
     h('section.shabbat-hero', {}, h('p', shabbatDate(next.date)), h('h1', {}, icon('candle'), h('span', t('shabbatIn', placeName(place)))), timePair(next, place.tz),
       h('p.shabbat-tam', t('rabbenuTam', clock(next.tam, place.tz))), next.festival ? h('p.shabbat-tam', t('festivalNote')) : null),
-    h('div.bless.shabbat', {},
+    h('div.band.bless.shabbat', {},
       h('div.shabbat-place', {}, find, h('label', { htmlFor: 'shabbat-city' }, h('span', t('city')), city), h('label', { htmlFor: 'shabbat-candle' }, h('span', t('candles')), candle)),
       h('p.hint', t('locationPrivacy')),
       h('h2', t('nextShabbatot')),
