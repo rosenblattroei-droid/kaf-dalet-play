@@ -45,6 +45,14 @@ async function picture(book, chapter, raw, label) {
   return canvas;
 }
 
+/** A short message through the phone's own share sheet; where there is none, it is copied. */
+export async function shareText(text) {
+  const phone = await plugins();
+  try {
+    if (phone) await phone.Share.share({ text }); else if (navigator.share && window.top === window) await navigator.share({ text }); else await copy(text, t('copied'));
+  } catch (e) { if (e.name !== 'AbortError' && !/cancel/i.test(e.message)) toast(t('actionFailed'), 4000); }
+}
+
 export async function shareVerse({ book, chapter, verse, raw, label }) {
   let canvas;
   try { canvas = await picture(book, chapter, raw, label); } catch (e) { console.error(e); toast(t('loadError')); return; }

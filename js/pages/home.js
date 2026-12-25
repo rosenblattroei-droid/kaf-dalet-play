@@ -13,6 +13,7 @@ import { momentGallery } from '../moments/view.js';
 import { currentParasha } from '../services/parasha.js';
 import { rangeLabel, shabbatDate } from '../ui/parasha.js';
 import { warmUp } from '../services/commentary.js';
+import { birthdayCard } from '../ui/birthday-card.js';
 import { calendarCard } from '../ui/calendar.js';
 import { reminderCard } from '../ui/reminder-card.js';
 import { shabbatCard } from '../ui/shabbat.js';
@@ -49,7 +50,7 @@ export async function homePage() {
           lastRoute?.page === 'chapter' ? h('a.quiet', { href: link(lastRoute.book, lastRoute.chapter) }, t('continueAt', `${bookName(lastRoute.book)} ${chapterLabel(lastRoute.chapter)}`)) : null), h('div.install', {}, installButton())),
       h('div.hero-map', {}, weave(plan.index), h('p.progress', t('progress', read.size)), days > 1 ? h('p.streak', {}, icon('flame'), h('span', t('streakDays', days))) : null)),
     portion ? h('a.portion', { href: '#parasha' }, h('div.portion-in', {}, h('div', {}, h('p', `${t(portion.soon ? 'parashaWeek' : 'parashaNext')} · ${shabbatDate(portion.date)}`), h('h2', localName(portion.names))), h('p', rangeLabel(portion.book, portion.from, portion.to)), h('span.button.light', t('readParasha')))) : null,
-    shabbatCard(), calendarCard(), noAdsLine(),
+    shabbatCard(), calendarCard(), birthdayCard(), noAdsLine(),
     h('a.bless-card', { href: '#blessings' }, h('div.portion-in', {}, h('h2', t('blessHome')), h('p', t('blessLead')), h('span.button', t('blessings')))),
     h('section.moments', {}, h('h2', t('moments')), h('p.lead', t('momentsLead')), momentGallery()),
     h('section.band', {}, h('h2', t('thisWeek')), week),

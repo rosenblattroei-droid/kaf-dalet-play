@@ -1,5 +1,5 @@
 // Privacy policy. Keep it true: change it together with the code it describes.
-export const updated = '2026-12-23';
+export const updated = '2026-12-25';
 export const privacy = {
   he: [
     ['בקצרה', ['אין צורך בחשבון או בפרטים אישיים כדי להשתמש ב״כ״ד״. ההתקדמות, ההערות וההגדרות שלך נשמרות במכשיר שלך, ואנחנו לא מקבלים אותן.']],
@@ -11,6 +11,7 @@ export const privacy = {
     ['טבלת המובילים', ['טבלת מובילי הקריאה באפליקציה פועלת דרך Game Center של Apple, וכבויה כברירת מחדל. רק אם הצטרפת, נשלח ל־Apple מספר הפרקים שסימנת כנקראים, והוא מוצג לאחרים בשם שלך ב־Game Center. Apple מעבדת את המידע לפי מדיניות הפרטיות שלה, ואנחנו לא מקבלים אותו. אפשר לצאת בעמוד ״עוד״ ולנהל את מה שמוצג בהגדרות Game Center במכשיר.']],
     ['מיקום לזמני שבת', ['אפשר לבחור עיר מרשימה, בלי לשתף מיקום. רק אם לחצת על ״לפי המיקום שלי״ ואישרת, המכשיר מוסר לאפליקציה את המיקום. האפליקציה מעגלת אותו לדיוק של כקילומטר, שומרת אותו במכשיר בלבד ומחשבת בו את הזמנים. המיקום הזה לא נשלח אלינו או למפרסמים. בחירת עיר מוחקת אותו, ואפשר לבטל את ההרשאה בהגדרות המכשיר.']],
     ['הוספת חגים ליומן', ['רק אם לחצת על ״הוספה ליומן״, האפליקציה כותבת את החגים שבחרת ביומן שבמכשיר. באייפון ההרשאה היא להוספה בלבד. באנדרואיד המערכת מבקשת גם הרשאת קריאה, והאפליקציה משתמשת בה רק כדי למצוא את היומן הראשי. תוכן היומן לא נשמר אצלנו ולא נשלח לאף אחד.']],
+    ['התאריך העברי והפרשה שלי', ['תאריך הלידה שמזינים בעמוד הזה משמש רק לחישוב במכשיר. הוא לא נשמר, לא נשלח אלינו ולא נמסר למפרסמים. רק אם לחצת על שיתוף או על הוספה ליומן, הפרשה או התאריך שבחרת עוברים לאפליקציה שבחרת.']],
     ['ילדים', ['האפליקציה מיועדת לקהל הרחב ולא מכוונת לילדים מתחת לגיל 13. איננו אוספים ביודעין מידע אישי מילדים.']],
     ['הזכויות שלך', ['אין חובה חוקית למסור לנו מידע. אם כתבת לנו, נשתמש בפרטים רק כדי לענות לך, ולא נעביר אותם לאחרים אלא אם החוק מחייב.', 'אפשר לפנות אלינו בבקשה לעיין במידע עליך, לתקן אותו או למחוק אותו. מאחר שהמידע נמצא אצלך במכשיר, בדרך כלל המחיקה מעמוד ״עוד״ מספיקה. אם כתבת לנו, נשמור את ההתכתבות רק כל עוד היא נחוצה לטיפול בפנייה. אפשר גם לפנות לרשות להגנת הפרטיות בישראל או לרשות במדינתך.']],
     ['שינויים', ['אם המדיניות תשתנה, נעדכן את התאריך למעלה. על שינוי מהותי נודיע בתוך האפליקציה.']],
@@ -25,6 +26,7 @@ export const privacy = {
     ['Leaderboard', ['The reading leaderboard in the app runs through Apple Game Center and is off by default. Only if you join is the number of chapters you marked as read sent to Apple and shown to others under your Game Center name. Apple processes it under its own privacy policy, and we do not receive it. You can leave on the “More” page and manage what is shown in your device’s Game Center settings.']],
     ['Location for Shabbat times', ['You can choose a city from a list without sharing your location. Only if you tap “Use my location” and allow it does your device give the app your position. The app rounds it to about a kilometre, keeps it on your device only and uses it to work out the times. This position is not sent to us or to advertisers. Choosing a city erases it, and you can withdraw the permission in your device settings.']],
     ['Adding holidays to your calendar', ['Only if you tap “Add to calendar” does the app write the holidays you chose into the calendar on your device. On iPhone the permission is for adding only. On Android the system also asks for permission to read, which the app uses only to find your main calendar. The contents of your calendar are not kept by us or sent to anyone.']],
+    ['My Hebrew birthday and portion', ['The date of birth entered on this page is used only for the calculation on your device. It is not saved, not sent to us and not given to advertisers. Only if you tap Share or Add to calendar does the portion or the date you chose go to the app you picked.']],
     ['Children', ['The app is meant for a general audience and is not directed to children under 13. We do not knowingly collect personal information from children.']],
     ['Your rights', ['You are not legally required to give us any information. If you write to us, we use your details only to answer you, and do not pass them on unless the law requires it.', 'You may ask us to see, correct or delete information about you. Since the information is on your device, erasing it on the “More” page is usually enough. If you write to us, we keep the correspondence only as long as needed to handle it. You may also contact the privacy authority in Israel or in your country.']],
     ['Changes', ['If this policy changes, we will update the date above. We will announce any material change inside the app.']],

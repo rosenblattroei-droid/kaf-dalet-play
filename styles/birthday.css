@@ -1,0 +1,12 @@
+/* The Hebrew birthday: the home card and the page share one festive wine red. */
+.birthday-card, .birthday-hero, .bd-main { background: linear-gradient(120deg, #5b1850, #8a2f52 60%, #b8693f); color: #fff; }
+.birthday-card { display: block; text-decoration: none; } .birthday-card .portion-in > * { color: inherit; } .birthday-card .button { color: #5b1850; } .birthday-card p { max-width: 52ch; }
+.birthday-card h2, .birthday-hero h1 { display: flex; align-items: center; gap: 10px; color: #fff; } .icon-cake { flex: none; color: #ffd27a; }
+.birthday-hero { padding: 36px var(--gutter); text-align: center; } .birthday-hero h1 { justify-content: center; margin-bottom: 10px; font-size: clamp(30px, 7vw, 46px); } .birthday-hero .icon { width: 34px; height: 34px; } .birthday-hero p { max-width: 48ch; margin-inline: auto; }
+.bd-form { display: grid; gap: 14px; } .bd-form .cal-switch { margin-top: 0; } .bd-form .hint { margin: 0; }
+.bd-date { display: grid; gap: 6px; font-weight: 600; } .bd-date input { width: 100%; min-height: 54px; padding: 8px 14px; border: 1px solid var(--soft); border-radius: 10px; background: var(--bg); color: var(--ink); font-size: 20px; text-align: start; }
+.bd-out { display: grid; gap: 14px; margin-top: 24px; }
+.bd-main { padding: 24px 20px; border-radius: 14px; text-align: center; } .bd-main h2 { color: #fff; font-size: clamp(32px, 9vw, 48px); margin-block: 4px 6px; } .bd-main p { margin: 0; }
+.bd-card { padding: 18px 20px; border: 1px solid var(--line); border-radius: 14px; } .bd-card h2 { font-size: 18px; color: var(--soft); margin-bottom: 6px; } .bd-card p { margin: 0 0 4px; } .bd-when { font-size: 21px; font-weight: 700; }
+.bd-card .bd-portion { display: grid; gap: 2px; margin-block: 12px; } .bd-portion strong { font-family: var(--display); font-size: 34px; line-height: 1.1; } .bd-card .bd-festival { margin-block: 12px; padding: 12px 14px; border-radius: 10px; background: var(--wash); }
+.bd-card .actions { margin-block: 14px 6px; }

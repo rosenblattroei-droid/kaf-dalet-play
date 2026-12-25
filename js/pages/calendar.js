@@ -60,6 +60,6 @@ export function calendarPage() {
   show();
   return [
     h('section.shabbat-hero', {}, h('p', `${t('calNext')} · ${countdown(next, today)}`), h('h1', {}, icon('calendar'), h('span', eventName(next))), h('p', eventDate(next)), h('p', eventHebrewDate(next))),
-    h('div.band.bless.calendar', {}, h('h2.cal-title', t('calTitle')), h('p.hint', t('calLead', placeName(place)), ' ', h('a', { href: '#shabbat' }, t('choosePlace'))), switcher, chips, box,
+    h('div.band.bless.calendar', {}, h('h2.cal-title', t('calTitle')), h('p.hint', t('calLead', placeName(place)), ' ', h('a', { href: '#shabbat' }, t('choosePlace'))), h('p.actions', {}, h('a.quiet', { href: '#birthday' }, t('bdCard'))), switcher, chips, box,
       h('div.cal-all', {}, all, h('p.hint', t('calAddNote'))), h('p.hint', t('calMethod')), school ? h('p.hint', t('calSchoolNote')) : null)];
 }

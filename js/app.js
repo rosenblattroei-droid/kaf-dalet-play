@@ -29,7 +29,8 @@ import { isNative } from './services/native.js';
 import { accessibilityPage } from './pages/accessibility.js';
 import { applyPrefs } from './ui/prefs.js';
 import { redrawPlayer } from './ui/player.js';
-import { parashaPage } from './pages/parasha.js';
+import { birthdayPage } from './pages/birthday.js';
+import { parashaPage, portionPage } from './pages/parasha.js';
 import { blessingsPage } from './pages/blessings.js';
 import { blessingPage } from './pages/blessing.js';
 import { takeTarget } from './moments/view.js';
@@ -38,7 +39,7 @@ import { shabbatPage } from './pages/shabbat.js';
 import { calendarPage } from './pages/calendar.js';
 import { aboutPage } from './pages/about.js';
 
-const PAGES = { more: morePage, privacy: privacyPage, terms: termsPage, licences: licencesPage, home: homePage, books: booksPage, chapter: chapterPage, search: searchPage, saved: savedPage, about: aboutPage, accessibility: accessibilityPage, intro: introPage, parasha: parashaPage, blessings: blessingsPage, shabbat: shabbatPage, calendar: calendarPage, blessing: blessingPage };
+const PAGES = { more: morePage, privacy: privacyPage, terms: termsPage, licences: licencesPage, home: homePage, books: booksPage, chapter: chapterPage, search: searchPage, saved: savedPage, about: aboutPage, accessibility: accessibilityPage, intro: introPage, parasha: parashaPage, portion: portionPage, birthday: birthdayPage, blessings: blessingsPage, shabbat: shabbatPage, calendar: calendarPage, blessing: blessingPage };
 /** The first launch opens with the whole story; after that, straight to today's page. */
 const skipOpening = (route) => route.launch && storySeen();
 const app = document.getElementById('app');

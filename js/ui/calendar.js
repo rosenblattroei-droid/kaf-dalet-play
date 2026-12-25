@@ -19,6 +19,10 @@ export const eventName = (e) => (e.month ? `${localName(NAMES.rosh)} ${hebrewMon
 export const eventDate = (e) => (e.from === e.to ? formatDate(noon(e.from)) : `${formatDate(noon(e.from), true)} – ${formatDate(noon(e.to), true)}`);
 export const eventHebrewDate = (e) => (e.from === e.to ? hebrewDate(e.from) : `${hebrewDate(e.from)} – ${hebrewDate(e.to)}`);
 export const monthTitle = (iso) => intl({ month: 'long', year: 'numeric' }).format(noon(iso));
+const yearLetters = (y) => { const n = y % 1000; const g = 'ת'.repeat(Math.floor(n / 400)) + ['', 'ק', 'ר', 'ש'][Math.floor((n % 400) / 100)] + (n % 100 ? gematria(n % 100) : ''); return `${g.slice(0, -1)}״${g.slice(-1)}`; };
+/** With the year: ט״ו בשבט תשע״ד. */
+export const hebrewDateYear = (iso, year) => `${hebrewDate(iso)} ${hebrewScript() ? yearLetters(year) : year}`;
+export const fullDate = (iso) => intl({ weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(noon(iso));
 export function countdown(e, today) {
   const n = daysUntil(e.from, today); return n <= 0 ? t('calToday') : n === 1 ? t('calTomorrow') : t('calInDays', n);
 }
